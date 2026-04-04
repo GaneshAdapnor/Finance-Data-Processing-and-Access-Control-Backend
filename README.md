@@ -6,6 +6,7 @@ A production-grade REST API for financial record management with JWT authenticat
 
 ## Table of Contents
 
+- [Live Demo](#live-demo)
 - [Tech Stack](#tech-stack)
 - [Features](#features)
 - [Architecture](#architecture)
@@ -16,6 +17,26 @@ A production-grade REST API for financial record management with JWT authenticat
 - [Running Tests](#running-tests)
 - [Sample Requests](#sample-requests)
 - [Project Structure](#project-structure)
+
+---
+
+## Live Demo
+
+The API is deployed on **Render** (free tier) backed by **Supabase** PostgreSQL.
+
+| | URL |
+|---|---|
+| **Swagger UI** | https://finance-data-api-ojfw.onrender.com/api/v1/docs |
+| **ReDoc** | https://finance-data-api-ojfw.onrender.com/api/v1/redoc |
+| **Health Check** | https://finance-data-api-ojfw.onrender.com/health |
+
+### Default Admin Credentials
+| Field | Value |
+|---|---|
+| Email | `admin@financeapp.com` |
+| Password | `Admin@123456` |
+
+> **Note — Cold Start:** This service runs on Render's free tier, which spins down after 15 minutes of inactivity. The first request after idle may take **50 seconds or more** to respond while the server wakes up. Subsequent requests will be fast.
 
 ---
 
