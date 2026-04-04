@@ -17,7 +17,7 @@ def _get_engine():
     if _engine is None:
         settings = get_settings()
         _engine = create_async_engine(
-            settings.DATABASE_URL,
+            settings.async_database_url,
             echo=settings.DATABASE_ECHO,
             poolclass=NullPool,
         )

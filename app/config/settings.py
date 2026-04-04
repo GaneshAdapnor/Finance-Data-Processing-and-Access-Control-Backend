@@ -15,6 +15,19 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "postgresql+asyncpg://postgres:password@localhost:5432/finance_db"
     DATABASE_ECHO: bool = False
 
+    @property
+    def async_database_url(self) -> str:
+        """
+        Render provides DATABASE_URL as postgres:// or postgresql://.
+        Convert it to postgresql+asyncpg:// for SQLAlchemy async support.
+        """
+        url = self.DATABASE_URL
+        if url.startswith("postgres://"):
+            url = url.replace("postgres://", "postgresql+asyncpg://", 1)
+        elif url.startswith("postgresql://"):
+            url = url.replace("postgresql://", "postgresql+asyncpg://", 1)
+        return url
+
     # Security
     JWT_SECRET_KEY: str = "CHANGE_THIS_IN_PRODUCTION_USE_A_LONG_RANDOM_STRING"
     JWT_ALGORITHM: str = "HS256"
